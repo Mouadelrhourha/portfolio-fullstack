@@ -10,7 +10,6 @@ const projects = [
         demo: "https://ecommerce-demo.vercel.app",
         icon: "🛒",
         color: "from-red-500 to-orange-500",
-        stats: { users: "5K+", rating: "4.8★" }
     },
     {
         id: 2,
@@ -18,10 +17,9 @@ const projects = [
         desc: "Application collaborative avec authentification JWT, notifications temps réel et synchronisation cloud multi-appareils.",
         stack: ["React", "Express", "PostgreSQL", "Socket.io", "JWT"],
         github: "https://github.com/Mouadelrhourha/task-manager",
-        demo: "https://task-manager-demo.vercel.app",
+        demo: "https://task-magnager-demo.vercel.app",
         icon: "✓",
         color: "from-green-500 to-emerald-500",
-        stats: { users: "3K+", rating: "4.9★" }
     },
     {
         id: 3,
@@ -32,7 +30,6 @@ const projects = [
         demo: "https://analytics-demo.vercel.app",
         icon: "📊",
         color: "from-blue-500 to-cyan-500",
-        stats: { users: "2K+", rating: "4.7★" }
     },
     {
         id: 4,
@@ -43,7 +40,6 @@ const projects = [
         demo: "https://chat-demo.vercel.app",
         icon: "💬",
         color: "from-purple-500 to-pink-500",
-        stats: { users: "8K+", rating: "4.9★" }
     },
     {
         id: 5,
@@ -54,7 +50,6 @@ const projects = [
         demo: "https://ai-content-generator.vercel.app",
         icon: "🤖",
         color: "from-indigo-500 to-violet-500",
-        stats: { users: "12K+", rating: "4.8★" }
     },
     {
         id: 6,
@@ -65,7 +60,6 @@ const projects = [
         demo: "https://social-manager.vercel.app",
         icon: "📱",
         color: "from-yellow-500 to-orange-500",
-        stats: { users: "6K+", rating: "4.8★" }
     },
 ];
 
@@ -107,10 +101,10 @@ export default function Projects() {
                             <div className="absolute inset-0 bg-gradient-to-t from-purple-600/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
                             {/* Content */}
-                            <div className="relative z-10">
+                            <div className="relative z-10 space-y-4">
                                 {/* Icon & Links Header */}
-                                <div className="flex items-start justify-between mb-4">
-                                    <div className={`w-14 h-14 rounded-lg bg-gradient-to-br ${project.color} flex items-center justify-center text-4xl shadow-lg`}>
+                                <div className="flex items-start justify-between">
+                                    <div className={`w-14 h-14 rounded-lg bg-gradient-to-br ${project.color} flex items-center justify-center text-4xl shadow-lg group-hover:scale-110 transition`}>
                                         {project.icon}
                                     </div>
                                     <div className="flex gap-2">
@@ -147,30 +141,20 @@ export default function Projects() {
                                 </div>
 
                                 {/* Title & Description */}
-                                <h3 className="text-xl font-bold mb-2 group-hover:gradient-text transition line-clamp-2">{project.title}</h3>
-                                <p className="text-gray-400 text-sm mb-4 leading-relaxed line-clamp-3">{project.desc}</p>
-
-                                {/* Stats */}
-                                <div className="flex gap-4 mb-4 pb-4 border-b border-white/10">
-                                    <div className="text-sm">
-                                        <span className="text-gray-500">Utilisateurs:</span>
-                                        <p className="text-purple-400 font-semibold">{project.stats.users}</p>
-                                    </div>
-                                    <div className="text-sm">
-                                        <span className="text-gray-500">Notation:</span>
-                                        <p className="text-yellow-400 font-semibold">{project.stats.rating}</p>
-                                    </div>
+                                <div>
+                                    <h3 className="text-xl font-bold mb-2 group-hover:gradient-text transition line-clamp-2">{project.title}</h3>
+                                    <p className="text-gray-400 text-sm mb-4 leading-relaxed line-clamp-3">{project.desc}</p>
                                 </div>
 
-                                {/* Stack */}
-                                <div className="flex flex-wrap gap-2">
+                                {/* Tech Stack */}
+                                <div className="flex flex-wrap gap-2 pt-2 border-t border-white/10">
                                     {project.stack.map((tech, i) => (
                                         <motion.span
                                             key={i}
                                             initial={{ opacity: 0, scale: 0.8 }}
                                             whileInView={{ opacity: 1, scale: 1 }}
                                             transition={{ delay: i * 0.05 }}
-                                            whileHover={{ scale: 1.1, y: -2 }}
+                                            whileHover={{ scale: 1.1 }}
                                             className="px-3 py-1 text-xs bg-gradient-to-r from-purple-600/30 to-blue-600/30 text-purple-200 rounded-full border border-purple-500/50 hover:border-purple-400 transition cursor-default"
                                         >
                                             {tech}
@@ -182,20 +166,20 @@ export default function Projects() {
                     ))}
                 </div>
 
-                {/* CTA */}
+                {/* CTA Section */}
                 <motion.div
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     className="text-center mt-16"
                 >
-                    <p className="text-gray-400 mb-4">Vous voyez un projet qui vous intéresse ?</p>
+                    <p className="text-gray-400 mb-6 text-lg">Vous voyez un projet qui vous intéresse ou avez une idée similaire?</p>
                     <motion.a
                         href="#contact"
                         whileHover={{ scale: 1.05 }}
                         className="inline-block px-8 py-3 btn-primary shadow-glow-purple font-semibold"
                     >
-                        Discutons de votre projet
+                        🚀 Démarrer un projet
                     </motion.a>
                 </motion.div>
             </div>

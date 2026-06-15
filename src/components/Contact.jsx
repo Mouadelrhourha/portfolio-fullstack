@@ -72,21 +72,6 @@ export default function Contact() {
         { icon: "🚀", title: "Rapidité", description: "Mise en place rapide du projet" },
     ];
 
-    const services = [
-        "Consultation & Audit",
-        "Développement Full Stack",
-        "API & Backend",
-        "Support & Maintenance",
-        "Performance Optimization",
-        "Déploiement Cloud",
-    ];
-
-    const responseMetrics = [
-        { label: "Temps de réponse moyen", value: "< 24h", icon: "⏱️" },
-        { label: "Disponibilité", value: "24/7", icon: "🌍" },
-        { label: "Taux de satisfaction", value: "99%", icon: "⭐" },
-    ];
-
     return (
         <section id="contact" className="relative py-24 overflow-hidden">
             {/* Background Effects */}
@@ -95,7 +80,7 @@ export default function Contact() {
                 <div className="absolute bottom-0 right-0 w-96 h-96 bg-blue-600 rounded-full mix-blend-multiply filter blur-3xl opacity-15 animate-pulse animation-delay-2000"></div>
             </div>
 
-            <div className="max-w-6xl mx-auto px-6 md:px-10">
+            <div className="max-w-4xl mx-auto px-6 md:px-10">
                 {/* Header */}
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
@@ -138,7 +123,7 @@ export default function Contact() {
                     ))}
                 </div>
 
-                {/* Benefits Section - NEW */}
+                {/* Benefits Section */}
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -162,67 +147,34 @@ export default function Contact() {
                     ))}
                 </motion.div>
 
-                {/* Main Form Section */}
-                <div className="grid md:grid-cols-3 gap-8">
-                    {/* Form */}
-                    <motion.div
-                        initial={{ opacity: 0, x: -30 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        className="md:col-span-2"
-                        id="contact-form"
+                {/* Main Form Section - CENTERED */}
+                <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    className="max-w-2xl mx-auto"
+                    id="contact-form"
+                >
+                    <div className="mb-6">
+                        <h3 className="text-2xl font-bold mb-2">Envoyez-moi un message</h3>
+                        <p className="text-gray-500 text-sm">Remplissez le formulaire ci-dessous et je vous répondrai rapidement.</p>
+                    </div>
+
+                    <motion.form
+                        onSubmit={handleSubmit}
+                        className="card space-y-6"
                     >
-                        <div className="mb-4">
-                            <h3 className="text-2xl font-bold mb-2">Envoyez-moi un message</h3>
-                            <p className="text-gray-500 text-sm">Remplissez le formulaire ci-dessous et je vous répondrai rapidement.</p>
-                        </div>
-
-                        <motion.form
-                            onSubmit={handleSubmit}
-                            className="card space-y-6 h-full"
-                        >
-                            <div className="grid md:grid-cols-2 gap-4">
-                                <div>
-                                    <label className="block text-sm font-semibold text-gray-300 mb-2">
-                                        Votre nom *
-                                    </label>
-                                    <input
-                                        type="text"
-                                        name="name"
-                                        value={formData.name}
-                                        onChange={handleChange}
-                                        placeholder="Jean Dupont"
-                                        required
-                                        className="input-field w-full"
-                                    />
-                                </div>
-
-                                <div>
-                                    <label className="block text-sm font-semibold text-gray-300 mb-2">
-                                        Votre email *
-                                    </label>
-                                    <input
-                                        type="email"
-                                        name="email"
-                                        value={formData.email}
-                                        onChange={handleChange}
-                                        placeholder="jean@example.com"
-                                        required
-                                        className="input-field w-full"
-                                    />
-                                </div>
-                            </div>
-
+                        <div className="grid md:grid-cols-2 gap-4">
                             <div>
                                 <label className="block text-sm font-semibold text-gray-300 mb-2">
-                                    Sujet du projet *
+                                    Votre nom *
                                 </label>
                                 <input
                                     type="text"
-                                    name="subject"
-                                    value={formData.subject}
+                                    name="name"
+                                    value={formData.name}
                                     onChange={handleChange}
-                                    placeholder="Ex: Application mobile, Site web, API REST..."
+                                    placeholder="Jean Dupont"
                                     required
                                     className="input-field w-full"
                                 />
@@ -230,152 +182,95 @@ export default function Contact() {
 
                             <div>
                                 <label className="block text-sm font-semibold text-gray-300 mb-2">
-                                    Détails du projet *
+                                    Votre email *
                                 </label>
-                                <textarea
-                                    name="message"
-                                    value={formData.message}
+                                <input
+                                    type="email"
+                                    name="email"
+                                    value={formData.email}
                                     onChange={handleChange}
-                                    placeholder="Décrivez votre projet, vos besoins, votre budget, délais..."
+                                    placeholder="jean@example.com"
                                     required
-                                    rows="6"
-                                    className="input-field w-full resize-none"
-                                ></textarea>
+                                    className="input-field w-full"
+                                />
                             </div>
+                        </div>
 
-                            <motion.button
-                                type="submit"
-                                disabled={isLoading}
-                                whileHover={{ scale: 1.02 }}
-                                whileTap={{ scale: 0.98 }}
-                                className={`w-full btn-primary flex items-center justify-center gap-2 font-semibold transition ${
-                                    isLoading ? "opacity-60 cursor-not-allowed" : "shadow-glow-purple"
+                        <div>
+                            <label className="block text-sm font-semibold text-gray-300 mb-2">
+                                Sujet du projet *
+                            </label>
+                            <input
+                                type="text"
+                                name="subject"
+                                value={formData.subject}
+                                onChange={handleChange}
+                                placeholder="Ex: Application mobile, Site web, API REST..."
+                                required
+                                className="input-field w-full"
+                            />
+                        </div>
+
+                        <div>
+                            <label className="block text-sm font-semibold text-gray-300 mb-2">
+                                Détails du projet *
+                            </label>
+                            <textarea
+                                name="message"
+                                value={formData.message}
+                                onChange={handleChange}
+                                placeholder="Décrivez votre projet, vos besoins, votre budget, délais..."
+                                required
+                                rows="6"
+                                className="input-field w-full resize-none"
+                            ></textarea>
+                        </div>
+
+                        <motion.button
+                            type="submit"
+                            disabled={isLoading}
+                            whileHover={{ scale: 1.02 }}
+                            whileTap={{ scale: 0.98 }}
+                            className={`w-full btn-primary flex items-center justify-center gap-2 font-semibold transition ${
+                                isLoading ? "opacity-60 cursor-not-allowed" : "shadow-glow-purple"
+                            }`}
+                        >
+                            {isLoading ? (
+                                <>
+                                    <motion.span
+                                        animate={{ rotate: 360 }}
+                                        transition={{ repeat: Infinity, duration: 1 }}
+                                        className="w-5 h-5 border-2 border-white border-t-transparent rounded-full"
+                                    ></motion.span>
+                                    Envoi en cours...
+                                </>
+                            ) : (
+                                <>
+                                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                    </svg>
+                                    Envoyer le message
+                                </>
+                            )}
+                        </motion.button>
+
+                        {formStatus && (
+                            <motion.div
+                                initial={{ opacity: 0, y: -10 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                className={`p-4 rounded-lg text-center text-sm font-medium ${
+                                    formStatus.includes("❌")
+                                        ? "bg-red-500/20 border border-red-500/50 text-red-400"
+                                        : "bg-green-500/20 border border-green-500/50 text-green-400"
                                 }`}
                             >
-                                {isLoading ? (
-                                    <>
-                                        <motion.span
-                                            animate={{ rotate: 360 }}
-                                            transition={{ repeat: Infinity, duration: 1 }}
-                                            className="w-5 h-5 border-2 border-white border-t-transparent rounded-full"
-                                        ></motion.span>
-                                        Envoi en cours...
-                                    </>
-                                ) : (
-                                    <>
-                                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                                        </svg>
-                                        Envoyer le message
-                                    </>
-                                )}
-                            </motion.button>
-
-                            {formStatus && (
-                                <motion.div
-                                    initial={{ opacity: 0, y: -10 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    className={`p-4 rounded-lg text-center text-sm font-medium ${
-                                        formStatus.includes("❌")
-                                            ? "bg-red-500/20 border border-red-500/50 text-red-400"
-                                            : "bg-green-500/20 border border-green-500/50 text-green-400"
-                                    }`}
-                                >
-                                    {formStatus}
-                                </motion.div>
-                            )}
-                        </motion.form>
-                    </motion.div>
-
-                    {/* Sidebar Information */}
-                    <motion.div
-                        initial={{ opacity: 0, x: 30 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        className="space-y-6"
-                    >
-                        {/* Response Metrics */}
-                        <motion.div
-                            whileHover={{ y: -5 }}
-                            className="card bg-gradient-to-br from-purple-600/20 to-blue-600/20 border-purple-500/50"
-                        >
-                            <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
-                                ⚡ Engagement
-                            </h3>
-                            <div className="space-y-4">
-                                {responseMetrics.map((metric, idx) => (
-                                    <div key={idx} className="border-b border-white/10 pb-4 last:border-0 last:pb-0">
-                                        <div className="flex items-center gap-2 mb-1">
-                                            <span className="text-lg">{metric.icon}</span>
-                                            <p className="text-xs text-gray-500">{metric.label}</p>
-                                        </div>
-                                        <p className="text-2xl font-bold text-purple-400">{metric.value}</p>
-                                    </div>
-                                ))}
-                            </div>
-                        </motion.div>
-
-                        {/* Services Card - IMPROVED */}
-                        <motion.div
-                            whileHover={{ y: -5 }}
-                            className="card border-blue-500/30 bg-blue-500/5"
-                        >
-                            <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
-                                🎯 Services offerts
-                            </h3>
-                            <ul className="space-y-3 text-sm">
-                                {services.map((service, idx) => (
-                                    <motion.li
-                                        key={idx}
-                                        initial={{ opacity: 0, x: -10 }}
-                                        whileInView={{ opacity: 1, x: 0 }}
-                                        transition={{ delay: idx * 0.05 }}
-                                        viewport={{ once: true }}
-                                        className="flex items-center gap-3 group cursor-default"
-                                    >
-                                        <span className="w-5 h-5 flex items-center justify-center rounded-full bg-purple-600/30 text-purple-300 text-xs font-bold group-hover:bg-purple-600/50 transition">
-                                            ✓
-                                        </span>
-                                        <span className="text-gray-400 group-hover:text-purple-400 transition">{service}</span>
-                                    </motion.li>
-                                ))}
-                            </ul>
-                        </motion.div>
-
-                        {/* Trust Badge */}
-                        <motion.div
-                            whileHover={{ scale: 1.05 }}
-                            className="card text-center bg-gradient-to-br from-yellow-500/10 to-orange-500/10 border-yellow-500/30"
-                        >
-                            <p className="text-3xl mb-2">🏆</p>
-                            <h4 className="font-bold text-sm mb-1">Développeur de confiance</h4>
-                            <p className="text-xs text-gray-500">Travail professionnel garanti</p>
-                            <p className="text-xs text-yellow-400 mt-2 font-semibold">Résultats mesurables</p>
-                        </motion.div>
-                    </motion.div>
-                </div>
-
-                {/* CTA After Form */}
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    className="mt-16 p-8 rounded-2xl bg-gradient-to-r from-purple-600/20 via-transparent to-blue-600/20 border border-purple-500/30 text-center"
-                >
-                    <h3 className="text-2xl font-bold mb-3">
-                        🚀 Prêt à démarrer votre projet?
-                    </h3>
-                    <p className="text-gray-400 mb-6 max-w-2xl mx-auto">
-                        Ne savez pas comment commencer? Pas de problème! J'offre une consultation gratuite de 30 minutes pour discuter de vos besoins et définir la meilleure approche pour votre projet.
-                    </p>
-                    <motion.a
-                        href="mailto:mouad.elrhourha@gmail.com?subject=Consultation%20Gratuite&body=Bonjour%20Mouad%2C%0A%0AJe%20souhaiterais%20discuter%20d'une%20consultation%20gratuite%20pour%20mon%20projet."
-                        whileHover={{ scale: 1.05 }}
-                        className="inline-block px-8 py-3 btn-primary shadow-glow-purple font-semibold"
-                    >
-                        📅 Réserver une consultation gratuite
-                    </motion.a>
+                                {formStatus}
+                            </motion.div>
+                        )}
+                    </motion.form>
                 </motion.div>
+
+
             </div>
         </section>
     );
